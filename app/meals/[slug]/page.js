@@ -7,11 +7,11 @@ import { notFound } from "next/navigation";
 export const MealDetailsPage = async ({ params }) => {
   const { slug } = await params;
   const meal = await getMeal(slug);
-  if(!meal) {
+  if (!meal) {
     notFound();
   }
 
-  meal.instructions = meal.instructions.replace(/\n/g, '<br />');
+  meal.instructions = meal.instructions.replace(/\n/g, "<br />");
 
   return (
     <>
@@ -28,7 +28,10 @@ export const MealDetailsPage = async ({ params }) => {
         </div>
       </header>
       <main>
-        <p className={styles.instructions} dangerouslySetInnerHTML={{ __html: meal.instructions }}></p>
+        <p
+          className={styles.instructions}
+          dangerouslySetInnerHTML={{ __html: meal.instructions }}
+        ></p>
       </main>
       <button className={styles.backButton}>
         <Link href="/meals">Back to Meals</Link>

@@ -7,7 +7,6 @@ import MealsLoadingPage from "../loading";
 
 async function Meals() {
   const meals = await getAllMeals();
-
   return <MealsGrid meals={meals} />;
 }
 
